@@ -1,0 +1,17 @@
+partdown 3
+part "Foam strip" {
+  use holder = part("cradle.part")
+  material "EVA foam" (density: 100 kg/m3)
+  color "#c9ccd0"
+  made by cut
+  // why: drawn squeezed. The sheet starts out 2 mm thick
+  let g = holder.foam
+  let w = holder.body_w
+  sketch u_view on xz(3 mm) {
+    u = rect(w + 2 * g, 50 mm, center: [0, 25 mm], corner: [4.1 mm, 4.1 mm, 0, 0]) - rect(w, 60 mm, center: [0, g + 30 mm])
+  }
+  
+  // Rounded below to sit in the holder's round corners
+  u_strip = extrude(u_view, 14 mm, down: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

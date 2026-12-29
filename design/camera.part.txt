@@ -1,0 +1,28 @@
+partdown 3
+part "Camera (stand-in)" {
+  // rough: a simplified body for checking the fit. The heights of the screen and buttons are guesses
+  mass 179 g
+  color "#3a3d42"
+  bought
+  designation "The Pocket 3 you own"
+  use holder = part("cradle.part")
+  let w = holder.body_w
+  let t = holder.body_t
+  sketch body_plan on xy { outline = rect(w, t, corner: 6 mm) }
+  body = extrude(body_plan, 92 mm)
+  body_edges = fillet(edges(body.bottom, body.sides), 1.5 mm)
+  sketch neck_plan on body.top { outline = circle(d: 24 mm) }
+  neck = extrude(neck_plan, 14 mm)
+  sketch head_plan on xy(104 mm) { outline = rect(38 mm, 28 mm, corner: 10 mm) }
+  head = extrude(head_plan, 35.7 mm)
+  head_edges = fillet(edges(head.top, head.sides), 8 mm)
+  sketch lens_plan on xz(t / 2 - 1 mm) { outline = circle(d: 22 mm, center: [0, 121 mm]) }
+  lens = extrude(lens_plan, 4 mm)
+  sketch screen_plan on xz(t / 2 - 0.5 mm) { outline = rect(27 mm, 48 mm, center: [0, 64 mm], corner: 3 mm) }
+  screen = extrude(screen_plan, 2 mm)
+  sketch button_plan on xz(t / 2 - 0.5 mm) { outline = repeat(circle(d: 9 mm), at: [[-7 mm, 24 mm], [7 mm, 24 mm]]) }
+  buttons = extrude(button_plan, 1.5 mm)
+  color screen.front "#17191c"
+  color buttons.front "#c8412f"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

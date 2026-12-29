@@ -1,0 +1,76 @@
+partdown 3
+part "Pole holder" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: DJI gives 33.6 x 28 mm for the battery handle that continues this body, not for the body itself
+  param body_w = 33.6 mm in 28..44 mm "Camera body width"
+  param body_t = 28 mm in 22..36 mm "Camera body thickness"
+  param foam = 1.5 mm in 0.5..4 mm "Foam thickness when squeezed"
+  param side_t = 5 mm in 3..6 mm "Side wall thickness"
+  param back_t = 5 mm in 4..8 mm "Back wall thickness"
+  param wall_top = 68 mm in 60..80 mm "Height of the side walls"
+  param strap_room = 20 mm in 14..24 mm "Room for the strap to slide"
+  param nut_af = 11.4 mm in 11.1..12 mm "Nut pocket, across flats"
+  param ledge = 2.4 mm in 1.6..3 mm "Plastic under the nut"
+  param screw_d = 7 mm in 6.6..7.5 mm "Hole for the pole's screw"
+  param eye_d = 7 mm in 5..9 mm "Tether hole"
+
+  let floor_z = ledge + 8 mm
+  let in_w = body_w + 2 * foam
+  let out_w = in_w + 2 * side_t
+  let in_back = body_t / 2 + foam
+  let out_back = in_back + back_t
+  let toe_y = 1 mm - body_t / 2
+
+  // The side view: a low toe in front that sweeps up into two cheeks
+  sketch side_view on yz {
+    outline = path([out_back, 0], line([out_back, wall_top + 9 mm]), line([in_back - 1 mm, wall_top + 9 mm]), line([2 mm, wall_top]), spline([[-4 mm, wall_top - 7 mm], [-5 mm, wall_top - 26 mm], [-10 mm, 27 mm], [toe_y - 9 mm, floor_z + 8 mm]]), line([toe_y - 11 mm, floor_z + 6 mm]), line([toe_y - 11 mm, 0]))
+  }
+  shell_block = extrude(side_view, out_w, both: true)
+
+  // why: the back is flat so that it prints lying down, with the layers running up the holder
+  sketch ear_plan on xz(-out_back) {
+    ear = polygon([[-out_w / 2, wall_top - 12 mm], [out_w / 2, wall_top - 12 mm], [out_w / 2, wall_top + 9 mm], [10 mm, wall_top + 23 mm], [-10 mm, wall_top + 23 mm], [-out_w / 2, wall_top + 9 mm]], corner: [0, 0, 3 mm, 9 mm, 9 mm, 3 mm])
+  }
+  tether_ear = extrude(ear_plan, back_t)
+
+  // why: the toe leans at 45 degrees so that it needs no supports and nudges the camera back
+  sketch pocket_view on yz {
+    pocket = polygon([[in_back, 150 mm], [in_back, floor_z], [toe_y, floor_z], [toe_y - 40 mm, floor_z + 40 mm], [toe_y - 40 mm, 150 mm]])
+  }
+  pocket = cut(pocket_view, depth: in_w, both: true)
+
+  // why: these inside corners broke first in the strength test, so keep them round
+  root_rounds = fillet(edges(pocket, concave), 4 mm)
+
+  // Two ridges on each cheek keep the strap from creeping up or down
+  sketch ridge_view on yz(out_w / 2 - 1 mm) {
+    ridges = repeat(rect(12 mm, 3 mm, center: [out_back - 9 mm, 0], corner: 1 mm), at: [[0, wall_top - 3 mm], [0, wall_top - 6 mm - strap_room]])
+  }
+  right_ridges = extrude(ridge_view, 3 mm)
+  left_ridges = mirror(right_ridges, across: yz)
+
+  // The nut drops in from above, so the pole's screw pulls it against the ledge
+  sketch nut_plan on xy(floor_z) { hex = ngon(6, across: nut_af) }
+  nut_pocket = cut(nut_plan, depth: 8 mm)
+  screw_hole = hole(shell_block.bottom, at: [0, 0], d: screw_d)
+
+  // One cord goes through here, the camera's wrist loop and round the pole
+  sketch eye_plan on xz(-out_back) { eye = circle(d: eye_d, center: [0, wall_top + 13 mm]) }
+  tether_eye = cut(eye_plan, both: true, depth: 14 mm)
+
+  // A groove lets the cord run up behind the camera without pushing it forward
+  sketch cord_view on xz(-in_back) { groove = rect(5 mm, 24 mm, center: [0, wall_top + 25 mm]) }
+  cord_groove = cut(cord_view, depth: 1.8 mm)
+
+  // Soft corners in front, where a hand or a jacket meets it
+  toe_corners = fillet(edges(shell_block.front, shell_block.left + shell_block.right), 5 mm)
+  foot_rim = chamfer(edges(shell_block.bottom, shell_block.front), 1.2 mm)
+
+  frame print_bed = place(shell_block.back, at: [0, 0])
+  frame seat = place(origin: [0, 0, floor_z], z: [0, 0, 1])
+  check min_wall >= 1.9 mm
+}

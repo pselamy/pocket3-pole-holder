@@ -1,0 +1,10 @@
+partdown 3
+part "Fit test" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 6, infill: 60)
+  // The bottom slice of the real holder, to try the nut and the camera's width first
+  slice = import("cradle.part")
+  trim = cut(above: xy(20 mm))
+  frame print_bed = place(slice.back, at: [0, 0])
+}

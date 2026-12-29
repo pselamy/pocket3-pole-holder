@@ -1,0 +1,11 @@
+partdown 3
+part "1/4-20 nut" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "1/4-20 UNC hex nut, stainless, 7/16 in across flats"
+  sketch plan on xy { outline = ngon(6, across: 11.11 mm) }
+  nut = extrude(plan, 5.56 mm)
+  bore = hole(nut.top, at: [0, 0], thread: "1/4-20")
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,67 @@
+{
+ "title": "Stumble or snag",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "4 mm",
+ "body": "main.asm#holder",
+ "inputs": [
+  "(camera.mass + holder.mass) * 8 * gravity",
+  "camera.zmax - 25 mm",
+  "holder.body_w"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dhijk6v2166136261;axis=z;parts=7w25x,1,1 bb17z,1,1 gzcab,1,1 p1bpw,1,1 xow7x,1,1;7w25x:contact=-25.3,25.3,-19,19 -24,20.5,-17,14 0,91,11.9,91;bb17z:contact=-25.3,25.3,-18.3,18.3 -24,20.5,-3,11 0,91,10.4,60.4;gzcab:contact=-25.3,25.3,-6.4,6.4 -24,20.5,-5.6,5.6 0,91,2.4,8;p1bpw:contact=-25.3,25.3,-25,25 -24,20.5,-17.3,20.5 0,91,47.5,60.5;xow7x:contact=-25.3,25.3,-13,13 -24,20.5,14,15.5 0,91,16.4,36.4;gzcab:material=304 stainless;(camera.mass + holder.mass) * 8 * gravity @ camera.mass:g1:179 holder.mass:g1:59.66219 @ (((camera.mass+holder.mass)*8*9806.65)/1000000)=18.72381;camera.zmax - 25 mm @ camera.zmax:mm1:151.6 @ camera.zmax-25=126.6;holder.body_w @ holder.body_w:mm1:33.6 @ holder.body_w=33.6;bb17z:layout=1830,0,0,4,35.4,50.6,44.5,91;xow7x:layout=520,0,0,14.8,26.4,50.6,44.5,91;7w25x:layout=5310,0,0,-1.5,81.7,50.6,44.5,91;making=5pddvb;weighed=ya9k71,1j6gptw 1ahnbq6,qhhciq;#=14ndbqu",
+  "touches": "0=1;0:gzcab=1;1=0;2=1;2:bb17z=0.71;2:7w25x=1;3=0.49;3:xow7x=0.28",
+  "strength": "formed=",
+  "answer": "source=dhijk6v2166136261;axis=z;solid=2952734312;strength=4111312339;up=[0,0,1];asked=2930226319;seconds=13",
+  "edges": "1vi6yjq=x -12~12 -22.1~22.1 median min0:-3.5 max:22.1,y -12~12 -22.8~20.5 median min0:-3.5 max:20.5|screw_hole hole [0,0,1] from [-3.5,-3.5,0] to [3.5,3.5,2.4] 0t7z-lpm3-108-@83c6;k0myhy=x 0~0 18.3~18.3 near min:18.3 min:18.3,y 0~0 -17.35~11.5 near min0:2 min1:-0.08,z 126~126 14.4~74.84 near max:74.84 max:74.84|shell_block flat [0,-0.58,0.81] from [17.55,2,68] to [23.3,14.5,77] 0t7z-pxy3-66-pj2x-djyj-@86cm|shell_block convex [1,0,0] from [18.3,-0.08,67.29] to [23.3,0.93,67.72] 0t7z-wtak-109-xhgx-20s1-@a3s5;1lg6rce=x 0~0 -20.67~20.67 middle min0:-2.5 min1:2.5,y 0~0 15.5~15.5 near min:15.5 min:15.5,z 126~126 14.4~91 near max:91 max:91|cord_groove flat [1,0,0] from [-2.5,15.5,83.45] to [-2.5,17.3,91] 0t7z-lpm3-100-@0qem|cord_groove flat [-1,0,0] from [2.5,15.5,83.45] to [2.5,17.3,91] 0t7z-lpm3-100-@ae33"
+ },
+ "partBox": [
+  [-25.3,-24,0],
+  [25.3,20.5,91]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Nut",
+   "faces": [
+    "nut_pocket flat [0,0,1] from [-6.58,-5.7,2.4] to [6.58,5.7,2.4] 0t7z-lpm3-50-@is1z"
+   ]
+  },
+  {
+   "name": "Pole plate",
+   "faces": [
+    "shell_block flat [0,0,-1] from [-22.1,-22.8,0] to [22.1,20.5,0] 0t7z-lpm3-98-@dus2"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-12 mm","12 mm"],
+    "y": ["-12 mm","12 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Sideways jolt",
+   "faces": [
+    "pocket flat [-1,0,0] from [18.3,-17.35,14.4] to [18.3,11.5,74.84] 0t7z-lpm3-59-@vx6x"
+   ],
+   "through": [0,0,"126 mm"],
+   "force": ["20 N",0,0],
+   "supports": false
+  },
+  {
+   "name": "Backward jolt",
+   "faces": [
+    "tether_ear flat [0,-1,0] from [-20.67,15.5,14.4] to [20.67,15.5,91] 0t7z-lpm3-68-@xsm9"
+   ],
+   "through": [0,0,"126 mm"],
+   "force": [0,"20 N",0],
+   "supports": false
+  }
+ ]
+}

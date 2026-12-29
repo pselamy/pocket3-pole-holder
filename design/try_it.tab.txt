@@ -1,0 +1,215 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "forest",
+ "scaleProp": false,
+ "floor": {
+  "z": "-2100 mm"
+ },
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "strap",
+   "foam",
+   "foam_back"
+  ]
+ },
+ "props": {
+  "pole": {
+   "fixed": true,
+   "material": "carbon fiber",
+   "color": "#23262a",
+   "shapes": [
+    {
+     "tube": [
+      [
+       0,
+       0,
+       "-14 mm"
+      ],
+      [
+       0,
+       0,
+       "-60 mm"
+      ],
+      [
+       0,
+       "-20 mm",
+       "-250 mm"
+      ],
+      [
+       0,
+       "-190 mm",
+       "-600 mm"
+      ],
+      [
+       0,
+       "-400 mm",
+       "-880 mm"
+      ]
+     ],
+     "d": "14 mm"
+    },
+    {
+     "cylinder": [
+      "26 mm",
+      "6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-3 mm"
+     ],
+     "color": "#5b6168"
+    },
+    {
+     "cylinder": [
+      "18 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-12 mm"
+     ],
+     "color": "#8d949b"
+    }
+   ]
+  },
+  "pack": {
+   "model": "backpack",
+   "fixed": true,
+   "at": [
+    0,
+    "-470 mm",
+    "-1180 mm"
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "holder",
+     0,
+     "holder.ymax + 1 mm",
+     "holder.wall_top + 13 mm"
+    ],
+    [
+     0,
+     "24 mm",
+     "20 mm"
+    ],
+    [
+     0,
+     "7 mm",
+     "-90 mm"
+    ]
+   ],
+   "color": "#f2c230",
+   "d": "2.5 mm"
+  }
+ ],
+ "actors": {
+  "hiker": {
+   "model": "man",
+   "at": [
+    0,
+    "-650 mm",
+    "-2100 mm"
+   ],
+   "facing": "-90 deg"
+  }
+ },
+ "grips": {
+  "camera": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "86 mm"
+   ],
+   "from": [
+    0.8,
+    0.6,
+    0.3
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "142 deg",
+   "8 deg"
+  ],
+  "at": [
+   0,
+   "-120 mm",
+   "-10 mm"
+  ],
+  "span": "880 mm"
+ },
+ "scenes": [
+  {
+   "title": "On the trail",
+   "duration": "9 s",
+   "expect": [
+    "joint of camera_slide under 1 mm"
+   ],
+   "inputs": [
+    "camera.zsize < 200 mm"
+   ],
+   "readouts": [],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "camera_slide",
+     "to": "105 mm",
+     "grip": "camera",
+     "button": "Lift camera out",
+     "hold": "0.2 s"
+    },
+    {
+     "t": "3 s",
+     "for": "1.5 s",
+     "drive": "camera_slide",
+     "to": 0,
+     "grip": "camera",
+     "button": "Slide camera in"
+    },
+    {
+     "t": "5.5 s",
+     "for": "3 s",
+     "actor": "hiker",
+     "pose": "wave",
+     "look": "design",
+     "button": "Wave"
+    },
+    {
+     "t": "5.5 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "48 deg",
+       "4 deg"
+      ],
+      "at": [
+       0,
+       "-380 mm",
+       "-330 mm"
+      ],
+      "span": "1700 mm"
+     }
+    }
+   ]
+  }
+ ]
+}

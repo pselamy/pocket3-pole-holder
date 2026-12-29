@@ -1,0 +1,19 @@
+partdown 3
+assembly "Pocket 3 backpack pole holder" {
+  use holder = part("cradle.part")
+  use nut = part("nut.part")
+  use foam = part("foam.part")
+  use foam_back = part("foam_back.part")
+  use camera = part("camera.part")
+  use strap = part("strap.part")
+  frame nut_at = place(origin: [0, 0, holder.ledge], z: [0, 0, 1])
+  frame foam_at = place(origin: [0, 0, holder.ledge + 8 mm], z: [0, 0, 1])
+  frame camera_at = place(origin: [0, 0, holder.ledge + 8 mm + holder.foam], z: [0, 0, 1])
+  frame strap_at = place(origin: [0, 0, 47.5 mm], z: [0, 0, 1])
+  joint nut_in = fixed(nut_at, nut.foot, same_way: true)
+  joint foam_in = fixed(foam_at, foam.foot, same_way: true)
+  joint back_foam_in = fixed(foam_at, foam_back.foot, same_way: true)
+  // The camera slides down into the foam, then the strap is pulled tight
+  joint camera_slide = prismatic(camera_at, camera.foot, same_way: true, limit: 0..110 mm, at: 0 mm)
+  joint strap_on = fixed(strap_at, strap.foot, same_way: true)
+}

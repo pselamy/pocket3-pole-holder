@@ -1,0 +1,15 @@
+partdown 3
+part "Hook-and-loop strap" {
+  use holder = part("cradle.part")
+  material "Nylon webbing" (density: 700 kg/m3)
+  color "#4a5560"
+  bought
+  designation "Reusable hook-and-loop strap, 13 mm wide, 250 mm or longer"
+  let x = holder.body_w / 2 + holder.foam + holder.side_t + 1 mm
+  let back = holder.body_t / 2 + holder.foam + holder.back_t + 1 mm
+  let front = -holder.body_t / 2 - 2.6 mm
+  let line = [[-x, back], [x, back], [x, -8 mm], [x - 6.3 mm, front], [6.3 mm - x, front], [-x, -8 mm]]
+  sketch plan on xy { loop = offset(polygon(line, corner: 1.2 mm), 0.7 mm) - offset(polygon(line, corner: 1.2 mm), -0.7 mm) }
+  strap = extrude(plan, 13 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
